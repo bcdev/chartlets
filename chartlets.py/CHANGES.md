@@ -1,6 +1,7 @@
 ## Version 0.2.2 (in development)
 
 * Removed the Python upper version limit and added Python 3.14 to CI.
+* Removed all Altair version constraints.
 
 ## Version 0.2.1 (from 2026/08/11)
 

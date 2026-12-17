@@ -5,7 +5,7 @@ dependencies:
   # Library Dependencies
   - python >=3.10
   # Optional Dependencies
-  - altair >=6.0.0,<7.0.0
+  - altair
   # Demo Dependencies
   - pandas
   - pyaml

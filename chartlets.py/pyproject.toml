@@ -48,10 +48,10 @@ exclude = [
 
 [project.optional-dependencies]
 opt = [
-  "altair>=6.0.0,<7.0.0",
+  "altair",
 ]
 dev = [
-  "altair>=6.0.0,<7.0.0",
+  "altair",
   "black",
   "flake8",
   "pytest",
@@ -68,7 +68,7 @@ doc = [
   "mkdocstrings-python"
 ]
 demo = [
-  "altair>=6.0.0,<7.0.0",
+  "altair",
   "pyaml",
   "pandas",
   "tornado",

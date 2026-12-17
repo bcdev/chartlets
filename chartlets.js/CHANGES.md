@@ -1,5 +1,9 @@
 ## Version 0.2.2 (in development)
 
+* Updated dependencies
+	- `glob: ^14.0.9`
+	- `vite-plugin-dts: ^5.1.2`
+
 * Replaced `@vitejs/plugin-react-swc` with `@vitejs/plugin-react` and
   updated Vite configs to use `import.meta.dirname`. (#147)
 

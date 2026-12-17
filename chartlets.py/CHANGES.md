@@ -1,5 +1,7 @@
 ## Version 0.2.2 (in development)
 
+* Removed the Python upper version limit and added Python 3.14 to CI.
+
 ## Version 0.2.1 (from 2026/08/11)
 
 * Added `hidden` property to the base `Component` class, so components can

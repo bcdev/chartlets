@@ -5,6 +5,13 @@
 dist
 build
 
+# Python test and coverage output
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
@@ -16,3 +23,6 @@ build
 *.sln
 *.sw?
 .idea/
+
+# Pixi environments (keep pixi.lock under version control)
+.pixi/

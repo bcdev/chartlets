@@ -18,6 +18,9 @@ and a [JavaScript/React frontend package](chartlets.js/README.md).
 
 Please see the [Documentation](https://bcdev.github.io/chartlets/) for more information.
 
+For development, see the [Python setup and Pixi tasks](chartlets.py/README.md#python-development)
+and the [demo guide](docs/demo.md), which also covers the npm frontend setup.
+
 ## Features
 
 - Enhance your React web application by UI-contributions programmed in Python.
@@ -28,4 +31,4 @@ Please see the [Documentation](https://bcdev.github.io/chartlets/) for more info
 
 ## License
 
-[MIT](https://github.com/bcdev/chartlets/blob/master/LICENSE)
+[MIT](https://github.com/bcdev/chartlets/blob/main/LICENSE)

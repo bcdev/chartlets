@@ -1,7 +1,8 @@
 ## Changes
 
-You can find the complete Chartlets changelog 
-[here](https://github.com/bcdev/chartlets/blob/main/CHANGES.md). 
+Changes are recorded in the
+[chartlets.py changelog](https://github.com/bcdev/chartlets/blob/main/chartlets.py/CHANGES.md)
+and the [chartlets.js changelog](https://github.com/bcdev/chartlets/blob/main/chartlets.js/CHANGES.md).
 
 ## Reporting
 
@@ -11,12 +12,6 @@ a malfunction or error, then please
 
 ## Contributions
 
-The Chartlets project welcomes contributions of any form
-as long as you respect our 
-[code of conduct](https://github.com/bcdev/chartlets/blob/main/CODE_OF_CONDUCT.md)
-and follow our 
-[contribution guide](https://github.com/bcdev/chartlets/blob/main/CONTRIBUTING.md).
-
 If you'd like to submit code or documentation changes, we ask you to provide a 
 pull request (PR) 
 [here](https://github.com/bcdev/chartlets/pulls). 
@@ -25,12 +20,12 @@ corresponding issue.
 
 ## Development
 
-To set up the Python development environment, with repository root as 
-current working directory:
+Install [Pixi](https://pixi.sh/latest/installation/), then set up the Python
+development environment from the repository root:
 
 ```bash
 cd chartlets.py
-pip install .[dev,doc]
+pixi install
 ```
 
 ### Testing and Coverage
@@ -39,20 +34,25 @@ Chartlets uses [pytest](https://docs.pytest.org/) for unit-level testing
 and coverage analysis for its Python code.
 
 ```bash
-cd chartlets.py
-pytest --cov=chartlets tests
+pixi run tests
+pixi run coverage
 ```
 
 ### Coding Style
 
 Chartlets' Python code is formatted by [black](https://black.readthedocs.io/).
+Run the same Flake8 checks as CI, then apply formatting when needed:
 
 ```bash
-cd chartlets.py
-black .
+pixi run checks
+pixi run format
 ```
 
-Chartlets' TypeScript code is formatted by 
+`checks` runs two tasks: `check-errors` fails on syntax errors and undefined
+names, while `check-style` reports other findings without failing. They can
+also be run separately with `pixi run check-errors` and `pixi run check-style`.
+
+From the repository root, Chartlets' TypeScript code is formatted by
 [prettier](https://prettier.io/).
 
 ```bash
@@ -63,22 +63,15 @@ prettier -w .
 ### Documentation
 
 Chartlets' documentation is built using the [mkdocs](https://www.mkdocs.org/) tool.
+Documentation dependencies are included in the default Pixi environment.
+
+Launch the following commands from `chartlets.py`. The tasks automatically
+run MkDocs from the repository root, where `mkdocs.yml` lives:
 
 ```bash
-cd chartlets.py
-pip install .[doc]
-cd ..
-```
-
-With repository root as current working directory:
-
-```bash
-# Write
-mkdocs serve
-
-# Publish
-mkdocs build
-mkdocs gh-deploy
+pixi run doc-serve
+pixi run doc-build
+pixi run doc-deploy
 ```
 
 ## Release on GitHub
@@ -102,7 +95,7 @@ This describes the release process for chartlets.
 - In `chartlets.py/chartlets/version.py`, `chartlets.js/packages/lib/package.json` and `chartlets.js/packages/demo/package.json` increase version number and append a .dev0 suffix to the version name so that it is still PEP-440 compatible.
 - In `CHANGES.md` add a new version headline and attach (in development) to it.
 - Push changes to either main or a new maintenance branch (see above).
-- Activate new doc version on mkdocs
+- From `chartlets.py`, publish the updated documentation with `pixi run doc-deploy`.
 
 
 ## License

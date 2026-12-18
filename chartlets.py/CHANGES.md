@@ -2,6 +2,7 @@
 
 * Removed the Python upper version limit and added Python 3.14 to CI.
 * Removed all Altair version constraints.
+* Now using [Pixi](https://pixi.prefix.dev/latest/) as project management tool. (#151)
 
 ## Version 0.2.1 (from 2026/08/11)
 

@@ -5,7 +5,7 @@ The following steps assume the latest versions of the following
 development tools are installed:
 
 - `git`
-- `conda` or `mamba`
+- [Pixi](https://pixi.sh/latest/installation/)
 - `npm` from `node.js` 
 
 ## Get sources from repo
@@ -23,19 +23,19 @@ Create environment and install library
 
 ```bash
 cd ${project}/chartlets.py
-conda env create
-conda activate chartlets
-pip install -ve . 
+pixi install
 ```
 
 Run demo server
 
 ```bash
-cd ${project}/chartlets.py/demo
-python -m server.main 
+cd ${project}/chartlets.py
+pixi run demo
 ```
 
 ## Run demo UI
+
+Keep the demo server running and open a second terminal for the frontend.
 
 Install common dependencies
 

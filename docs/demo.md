@@ -24,7 +24,6 @@ Create environment and install library
 ```bash
 cd ${project}/chartlets.py
 pixi install
-pixi shell
 ```
 
 Run demo server

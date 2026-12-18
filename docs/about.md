@@ -26,7 +26,6 @@ development environment from the repository root:
 ```bash
 cd chartlets.py
 pixi install
-pixi shell
 ```
 
 ### Testing and Coverage
@@ -58,7 +57,7 @@ From the repository root, Chartlets' TypeScript code is formatted by
 
 ```bash
 cd chartlets.js/packages/lib
-npm prettier -w .
+prettier -w .
 ```
 
 ### Documentation

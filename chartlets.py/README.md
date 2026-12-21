@@ -29,15 +29,15 @@ Pixi installs the Python backend in editable mode, along with development,
 demo, and documentation dependencies. The committed `pixi.lock` fixes the
 resolved versions for Linux, Windows, and macOS (Intel and Apple Silicon).
 
-| Task | Purpose                                                              |
-| --- |----------------------------------------------------------------------|
-| `pixi run tests` | Run Python unit tests and write `coverage.xml`, as in CI             |
-| `pixi run coverage` | Run Python tests and show coverage in the terminal                   |
-| `pixi run checks` | Run the same Flake8 checks as CI                                     |
-| `pixi run check-errors` | Fail on Python syntax errors and undefined names                     |
-| `pixi run check-style` | Report other Flake8 findings without failing                         |
-| `pixi run format` | Format Python library, tests, and demo with Black                    |
-| `pixi run demo` | Start the Python demo server                                         |
+| Task | Purpose                                                      |
+| --- |--------------------------------------------------------------|
+| `pixi run tests` | Run Python unit tests and write `coverage.xml`     |
+| `pixi run coverage` | Run Python tests and show coverage in the terminal           |
+| `pixi run checks` | Run Flake8 checks                                    |
+| `pixi run check-errors` | Fail on Python syntax errors and undefined names             |
+| `pixi run check-style` | Report other Flake8 findings without failing                 |
+| `pixi run format` | Format Python library, tests, and demo with Black            |
+| `pixi run demo` | Start the Python demo server                                 |
 | `pixi run doc-serve` | Serve the documentation locally |
 | `pixi run doc-build` | Build the documentation |
 | `pixi run doc-deploy` | Publish the documentation to GitHub Pages |

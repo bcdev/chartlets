@@ -78,5 +78,61 @@ demo = [
 Documentation = "https://bcdev.github.io/chartlets"
 Repository = "https://github.com/bcdev/chartlets"
 Changelog = "https://github.com/bcdev/chartlets/blob/main/chartlets.py/CHANGES.md"
-# Not yet:
-#Issues = "https://github.com/bcdev/chartlets/issues"
+Issues = "https://github.com/bcdev/chartlets/issues"
+
+[tool.pixi.workspace]
+name = "chartlets"
+channels = ["conda-forge"]
+platforms = ["linux-64", "osx-64", "osx-arm64", "win-64"]
+
+[tool.pixi.dependencies]
+python = ">=3.10"
+# Optional dependencies
+altair = "*"
+# Demo dependencies
+pandas = "*"
+pyaml = "*"
+tornado = "*"
+# Development dependencies
+black = "*"
+flake8 = "*"
+pytest = "*"
+pytest-cov = "*"
+requests-mock = "*"
+# IDE integration
+pixi-pycharm = ">=0.0.12"
+
+[tool.pixi.pypi-dependencies]
+chartlets = { path = ".", editable = true }
+
+[tool.pixi.feature.doc.dependencies]
+mkdocs = "*"
+mkdocs-material = "*"
+mkdocstrings = "*"
+mkdocstrings-python = "*"
+
+[tool.pixi.feature.ci]
+platforms = ["linux-64", "win-64"]
+
+[tool.pixi.environments]
+default = { features = ["dev", "doc"], dependencies = { python = "3.14.*" } }
+py310 = { features = ["dev", "ci"], dependencies = { python = "3.10.*" } }
+py311 = { features = ["dev", "ci"], dependencies = { python = "3.11.*" } }
+py312 = { features = ["dev", "ci"], dependencies = { python = "3.12.*" } }
+py313 = { features = ["dev", "ci"], dependencies = { python = "3.13.*" } }
+py314 = { features = ["dev", "ci"], dependencies = { python = "3.14.*" } }
+
+[tool.pixi.tasks]
+tests = "pytest tests --cov=chartlets --cov-report=xml"
+coverage = "pytest --cov=chartlets"
+# Stop on syntax errors and undefined names; report other style issues as warnings.
+checks = { depends-on = ["check-errors", "check-style"] }
+check-errors = "flake8 chartlets tests demo --count --select=E9,F63,F7,F82 --show-source --statistics"
+check-style = "flake8 chartlets tests demo --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics"
+format = "black ."
+demo = { cmd = "python -m server.main", cwd = "demo" }
+
+[tool.pixi.feature.doc.tasks]
+doc-serve = { cmd = "mkdocs serve", cwd = ".." }
+doc-build = { cmd = "mkdocs build", cwd = ".." }
+doc-deploy = { cmd = "mkdocs gh-deploy", cwd = ".." }
